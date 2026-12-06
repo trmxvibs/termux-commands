@@ -786,3 +786,45 @@
 
   updateAuthUI();
 })();
+
+
+// ==========================================
+// PWA Service Worker + Guided Lessons & Terminal Challenges
+// ==========================================
+(() => {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
+  const LESSONS = [
+    { day: "Day 1", title: "Basics & Navigation", cmd: "pwd", desc: "Learn pwd, ls, cd to navigate Termux." },
+    { day: "Day 2", title: "Files & Folders", cmd: "mkdir", desc: "Create and manage files with mkdir, touch, rm." },
+    { day: "Day 3", title: "Package Management", cmd: "pkg update", desc: "Update & install tools using pkg." },
+    { day: "Day 4", title: "Termux-API Hardware", cmd: "termux-battery-status", desc: "Access Android battery, toast, and info." },
+    { day: "Day 5", title: "Networking & SSH", cmd: "ifconfig", desc: "Inspect network interfaces and connections." },
+    { day: "Day 6", title: "Scripting & Aliases", cmd: "alias", desc: "Automate repetitive commands with aliases." },
+    { day: "Day 7", title: "System Info & Mastery", cmd: "neofetch", desc: "Check system specs and take the Final Exam." },
+  ];
+
+  const lessonsGrid = document.getElementById("lessonsGrid");
+  if (lessonsGrid) {
+    lessonsGrid.innerHTML = LESSONS.map(
+      (l) => `<div class="module-card">
+        <strong>${l.day}: ${l.title}</strong>
+        <span>${l.desc}</span>
+        <button class="btn-run" style="margin-top:0.5rem;" data-lesson-cmd="${l.cmd}">Try: ${l.cmd}</button>
+      </div>`
+    ).join("");
+
+    lessonsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-lesson-cmd]");
+      if (!btn) return;
+      document.querySelector('[data-view="explorerView"]')?.click();
+      const input = document.getElementById("terminalInput");
+      if (input) {
+        input.value = btn.dataset.lessonCmd;
+        input.focus();
+      }
+    });
+  }
+})();
