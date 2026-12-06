@@ -1,15 +1,15 @@
 # 📱 Termux Zero to Hero — Complete Course
 
-> Is file ko apne repo `trmxvibs/termux-commands` me root me daal dijiye (ya `COURSE.md` naam se). Ye ek complete beginner-to-advanced course hai — installation se lekar scripting, networking, programming languages, customization aur security tools tak, sab kuch step-by-step.
+> A complete beginner-to-advanced Termux course — covering installation, scripting, networking, programming languages, customization, and ethical security tools step by step.
 
 ---
 
 ## 📚 Table of Contents
 
-| # | Module | Kya seekhoge |
-|---|--------|---------------|
-| 0 | [Termux Kya Hai](#module-0--termux-kya-hai) | Basics samajhna |
-| 1 | [Installation](#module-1--installation) | Sahi tarike se install karna |
+| # | Module | What You Will Learn |
+|---|--------|---------------------|
+| 0 | [What is Termux?](#module-0--what-is-termux) | Understanding the basics |
+| 1 | [Installation](#module-1--installation) | Installing from the right source |
 | 2 | [First-Time Setup](#module-2--first-time-setup) | Storage, update, permissions |
 | 3 | [Terminal Basics](#module-3--terminal-basics) | Navigation commands |
 | 4 | [File Viewing & Editing](#module-4--file-viewing--editing) | cat, nano, vim |
@@ -43,68 +43,68 @@
 | 32 | [Termux + Docker/Containers](#module-32--termux--docker--containers) | proot-distro, remote Docker via SSH |
 | 33 | [Voice & AI Tools](#module-33--voice--ai-tools-on-termux) | Speech-to-text, TTS, local LLM |
 | 34 | [Android App Dev from Termux](#module-34--android-app-development-from-termux-build-an-apk) | Buildozer, Gradle, APK signing |
-| 35 | [Capstone Project](#module-35--capstone-project) | Sab kuch ek jagah |
-| 36 | [Next Steps](#module-36--next-steps) | Aage kya seekhein |
-| 📎 | [**Appendix — Complete Reference**](#-appendix--complete-reference-sab-kuch-ek-jagah) | Directory structure, sab shortcuts, glossary, FAQ, error fixes, package list, backup/restore, aliases, 1-page cheat sheet |
+| 35 | [Capstone Project](#module-35--capstone-project) | Putting it all together |
+| 36 | [Next Steps](#module-36--next-steps) | Where to go next |
+| [Appendix] | [**Appendix — Complete Reference**](#-appendix--complete-reference) | Directory structure, shortcuts, glossary, FAQ, error fixes, package list, backup/restore, aliases, 1-page cheat sheet |
 
 ---
 
-## Module 0 — Termux Kya Hai
+## Module 0 — What is Termux?
 
-Termux ek **Android terminal emulator + Linux environment** hai jo bina root ke chalta hai. Isse aap:
+Termux is an **Android terminal emulator and Linux environment** that runs without root access. With it, you can:
 
-- Linux commands run kar sakte ho
-- Programming languages install kar sakte ho (Python, Node, C, etc.)
-- Networking tools use kar sakte ho
-- Automation scripts likh sakte ho
-- Ek chhota development machine bana sakte ho apne phone ko
+- Run native Linux commands
+- Install programming languages (Python, Node.js, C, etc.)
+- Use networking and diagnostic tools
+- Write automation scripts
+- Turn your phone into a portable development machine
 
-**Zaroori baat:** Termux Linux nahi hai, ye Linux jaisa environment deta hai Android ke upar (proot/chroot nahi, native packages `pkg` se milte hain).
+**Important note:** Termux is not a full Linux kernel; it provides a Linux-like environment on top of Android (without proot/chroot by default — native packages are installed via `pkg`).
 
 ---
 
 ## Module 1 — Installation
 
-⚠️ **Google Play Store wala Termux purana ho chuka hai aur ab update nahi hota.** Hamesha ye do sources use karo:
+**The Google Play Store version of Termux is outdated and no longer maintained.** Always use one of these two sources:
 
 ### Option A: F-Droid (Recommended)
 
-1. F-Droid app install karo: https://f-droid.org/
-2. F-Droid me "Termux" search karo
-3. Install karo
+1. Install the F-Droid app: https://f-droid.org/
+2. Search for "Termux" in F-Droid
+3. Install it
 
 ### Option B: GitHub Releases (Direct APK)
 
-1. https://github.com/termux/termux-app/releases par jao
-2. Latest release ka `.apk` download karo (apne phone ke architecture ke hisaab se — zyadatar `arm64-v8a`)
-3. APK install karo (Unknown Sources allow karna padega)
+1. Visit https://github.com/termux/termux-app/releases
+2. Download the latest `.apk` matching your device architecture (usually `arm64-v8a`)
+3. Install the APK (enable "Install from Unknown Sources" when prompted)
 
-### Zaroori Companion Apps (Optional but useful)
+### Useful Companion Apps (Optional)
 
-| App | Kaam |
+| App | Purpose |
 |---|---|
 | Termux:API | Hardware access (camera, GPS, SMS) |
 | Termux:Styling | Themes & fonts |
 | Termux:Widget | Home screen shortcuts |
-| Termux:Boot | Boot par scripts chalana |
+| Termux:Boot | Run scripts automatically on boot |
 
-Sab F-Droid par milte hain — same source se lena zaroori hai warna signature mismatch error aayega.
+All companion apps are available on F-Droid — make sure to install them from the same source as Termux to avoid signature mismatch errors.
 
 ---
 
 ## Module 2 — First-Time Setup
 
-Termux open karte hi ye commands sabse pehle chalao:
+Run these commands right after opening Termux for the first time:
 
 ```bash
 pkg update && pkg upgrade -y
 termux-setup-storage
 ```
 
-- `pkg update && pkg upgrade` → sabhi packages latest version me update karta hai
-- `termux-setup-storage` → phone storage access allow karta hai (`~/storage/` folder ban jaata hai)
+- `pkg update && pkg upgrade` → updates all installed packages to the latest versions
+- `termux-setup-storage` → grants access to phone storage (creates the `~/storage/` directory)
 
-Check karo storage access:
+Verify storage access:
 
 ```bash
 cd ~/storage/downloads
@@ -122,16 +122,16 @@ Keyboard tips:
 
 | Command | Purpose |
 |---|---|
-| `pwd` | Current directory dikhata hai |
-| `ls` | Files/folders list karta hai (`ls -la` = hidden files sahit detail) |
-| `cd foldername` | Directory change karta hai (`cd ..` = ek level upar) |
-| `mkdir name` | Naya folder banata hai |
-| `touch file.txt` | Empty file banata hai |
-| `rm file.txt` | File delete karta hai (`rm -r folder` = folder delete) |
-| `cp source dest` | Copy karta hai |
-| `mv source dest` | Move ya rename karta hai |
-| `clear` | Screen clear karta hai |
-| `history` | Pehle type kiye commands dikhata hai |
+| `pwd` | Prints the current working directory |
+| `ls` | Lists files and folders (`ls -la` includes hidden files with details) |
+| `cd foldername` | Changes directory (`cd ..` moves up one level) |
+| `mkdir name` | Creates a new folder |
+| `touch file.txt` | Creates an empty file |
+| `rm file.txt` | Deletes a file (`rm -r folder` deletes a folder) |
+| `cp source dest` | Copies files or directories |
+| `mv source dest` | Moves or renames files |
+| `clear` | Clears the terminal screen |
+| `history` | Displays previously executed commands |
 
 **Practice:**
 
@@ -149,10 +149,10 @@ pwd
 
 | Command | Purpose |
 |---|---|
-| `cat file.txt` | Poora file content dikhata hai |
-| `less file.txt` | Page-by-page view (q se exit) |
-| `head file.txt` | Pehli 10 lines |
-| `tail file.txt` | Aakhri 10 lines (`tail -f` = live logs) |
+| `cat file.txt` | Displays the entire file content |
+| `less file.txt` | Page-by-page viewer (press `q` to exit) |
+| `head file.txt` | Shows the first 10 lines |
+| `tail file.txt` | Shows the last 10 lines (`tail -f` follows live logs) |
 | `nano file.txt` | Beginner-friendly editor |
 | `vim file.txt` | Advanced editor |
 
@@ -177,15 +177,15 @@ Esc      → Command mode
 
 ## Module 5 — Permissions & Ownership
 
-Linux me har file/folder ke 3 permission types hote hain: **Read (r), Write (w), Execute (x)** — Owner, Group, Others ke liye.
+In Linux, every file and folder has 3 permission types: **Read (r), Write (w), and Execute (x)** — for Owner, Group, and Others.
 
 | Command | Purpose |
 |---|---|
-| `chmod +x script.sh` | Script ko executable banata hai |
-| `chmod 755 file` | Numeric permission set karta hai |
-| `whoami` | Current user dikhata hai |
-| `id` | User/group info |
-| `ls -l` | Permissions dikhata hai (`-rwxr-xr-x`) |
+| `chmod +x script.sh` | Makes a script executable |
+| `chmod 755 file` | Sets numeric permissions |
+| `whoami` | Displays the current user |
+| `id` | Displays user/group IDs |
+| `ls -l` | Shows file permissions (`-rwxr-xr-x`) |
 
 **Example:**
 ```bash
@@ -198,17 +198,17 @@ chmod +x hello.sh
 
 ## Module 6 — Package Management
 
-Termux `pkg` (apt ka wrapper) use karta hai.
+Termux uses `pkg` (a convenient wrapper around `apt`).
 
 | Command | Purpose |
 |---|---|
-| `pkg search name` | Package search karo |
-| `pkg install name` | Install karo |
-| `pkg uninstall name` | Remove karo |
-| `pkg list-installed` | Installed packages list |
-| `pkg upgrade` | Sabko update karo |
-| `apt list --installed` | Detailed installed list |
-| `dpkg -i file.deb` | Local `.deb` install karo |
+| `pkg search name` | Search for a package |
+| `pkg install name` | Install a package |
+| `pkg uninstall name` | Remove a package |
+| `pkg list-installed` | List installed packages |
+| `pkg upgrade` | Upgrade all packages |
+| `apt list --installed` | Detailed list of installed packages |
+| `dpkg -i file.deb` | Install a local `.deb` package |
 
 **Example:**
 ```bash
@@ -223,22 +223,22 @@ python --version
 
 | Command | Purpose |
 |---|---|
-| `env` | Sabhi environment variables dikhao |
-| `export VAR=value` | Naya variable banao |
-| `echo $PATH` | PATH variable dekho |
-| `alias ll='ls -la'` | Shortcut command banao |
+| `env` | Display all environment variables |
+| `export VAR=value` | Set a new environment variable |
+| `echo $PATH` | Print the `PATH` variable |
+| `alias ll='ls -la'` | Create a command shortcut |
 
-Permanent banane ke liye `~/.bashrc` file me daalo:
+To make aliases and exports permanent, add them to `~/.bashrc`:
 
 ```bash
 nano ~/.bashrc
 ```
-Add karo:
+Add these lines:
 ```bash
 alias update='pkg update && pkg upgrade -y'
 export EDITOR=nano
 ```
-Save karke:
+Save and reload:
 ```bash
 source ~/.bashrc
 ```
@@ -249,13 +249,13 @@ source ~/.bashrc
 
 | Command | Purpose |
 |---|---|
-| `grep "text" file` | Pattern search karo |
-| `awk '{print $1}' file` | Columns extract karo |
-| `sed 's/old/new/g' file` | Text replace karo |
-| `sort file` | Lines sort karo |
-| `uniq` | Duplicate lines hatao |
-| `cut -d',' -f1 file` | Delimiter se column nikaalo |
-| `wc -l file` | Lines count karo |
+| `grep "text" file` | Search for a text pattern |
+| `awk '{print $1}' file` | Extract columns from text |
+| `sed 's/old/new/g' file` | Find and replace text |
+| `sort file` | Sort lines alphabetically |
+| `uniq` | Remove adjacent duplicate lines |
+| `cut -d',' -f1 file` | Extract columns by delimiter |
+| `wc -l file` | Count lines in a file |
 
 **Example:**
 ```bash
@@ -269,11 +269,11 @@ cat file.csv | cut -d',' -f2
 
 | Command | Purpose |
 |---|---|
-| `tar -cvf out.tar folder/` | Tar archive banao |
-| `tar -xvf out.tar` | Extract karo |
-| `tar -czvf out.tar.gz folder/` | Gzip compressed archive |
-| `zip -r out.zip folder/` | Zip banao |
-| `unzip file.zip` | Zip extract karo |
+| `tar -cvf out.tar folder/` | Create a tar archive |
+| `tar -xvf out.tar` | Extract a tar archive |
+| `tar -czvf out.tar.gz folder/` | Create a gzip-compressed archive |
+| `zip -r out.zip folder/` | Create a zip archive |
+| `unzip file.zip` | Extract a zip archive |
 
 **Example:**
 ```bash
@@ -287,13 +287,13 @@ cd project-master
 
 | Command | Purpose |
 |---|---|
-| `ping google.com` | Connection test |
-| `curl url` | Web/API data fetch karo |
-| `wget url` | File download karo |
-| `ip a` / `ifconfig` | IP address dikhao |
-| `ssh user@host` | Remote login |
+| `ping google.com` | Test network connectivity |
+| `curl url` | Fetch web/API data |
+| `wget url` | Download a file |
+| `ip a` / `ifconfig` | Display IP addresses |
+| `ssh user@host` | Remote SSH login |
 | `scp file user@host:/path` | Secure file transfer |
-| `whois domain.com` | Domain info |
+| `whois domain.com` | Look up domain info |
 
 **Example:**
 ```bash
@@ -313,8 +313,8 @@ wget https://example.com/file.zip
 | `df -h` | Disk usage |
 | `du -sh folder/` | Folder size |
 | `top` | Live resource usage |
-| `termux-wake-lock` | Phone ko sleep hone se roko (long tasks ke liye) |
-| `termux-wake-unlock` | Wake lock hatao |
+| `termux-wake-lock` | Prevent the device from sleeping during long tasks |
+| `termux-wake-unlock` | Release the wake lock |
 
 **Example:**
 ```bash
@@ -370,18 +370,18 @@ pkg install termux-services cronie
 sv-enable crond
 crontab -e
 ```
-Cron line example (har din 8 baje chalega):
+Cron line example (runs daily at 8:00 AM):
 ```
 0 8 * * * bash ~/update_all.sh
 ```
 
-Boot par script chalane ke liye **Termux:Boot** app install karo aur script `~/.termux/boot/` folder me daalo.
+To run scripts automatically at boot, install the **Termux:Boot** app and place your script in `~/.termux/boot/`.
 
 ---
 
 ## Module 13 — Termux-API (Hardware)
 
-Pehle Termux:API app (F-Droid) + package install karo:
+First install the Termux:API app (from F-Droid) and the Termux package:
 
 ```bash
 pkg install termux-api
@@ -389,14 +389,14 @@ pkg install termux-api
 
 | Command | Purpose |
 |---|---|
-| `termux-battery-status` | Battery info JSON |
-| `termux-camera-photo photo.jpg` | Photo click karo |
-| `termux-location` | GPS location |
-| `termux-sms-list` | SMS messages padho |
-| `termux-torch on/off` | Flashlight control |
-| `termux-clipboard-get/set` | Clipboard access |
-| `termux-vibrate` | Phone vibrate karo |
-| `termux-notification` | Notification bhejo |
+| `termux-battery-status` | Battery status in JSON |
+| `termux-camera-photo photo.jpg` | Capture a photo |
+| `termux-location` | Get GPS location |
+| `termux-sms-list` | Read SMS messages |
+| `termux-torch on/off` | Toggle the flashlight |
+| `termux-clipboard-get/set` | Access system clipboard |
+| `termux-vibrate` | Vibrate the device |
+| `termux-notification` | Send an Android notification |
 
 **Example:**
 ```bash
@@ -416,12 +416,12 @@ git config --global user.email "you@example.com"
 
 | Command | Purpose |
 |---|---|
-| `git clone url` | Repo clone karo |
-| `git add .` | Changes stage karo |
-| `git commit -m "msg"` | Commit karo |
-| `git push` | GitHub par upload karo |
-| `git pull` | Latest changes lao |
-| `git status` | Status check karo |
+| `git clone url` | Clone a repository |
+| `git add .` | Stage all changes |
+| `git commit -m "msg"` | Commit staged changes |
+| `git push` | Push commits to GitHub |
+| `git pull` | Fetch and merge latest changes |
+| `git status` | Check working tree status |
 
 **Example:**
 ```bash
@@ -465,7 +465,7 @@ pip install requests
 ```bash
 python -m http.server 8080
 ```
-Browser me open karo: `http://localhost:8080`
+Open in your browser: `http://localhost:8080`
 
 **Node.js Express server:**
 ```bash
@@ -499,11 +499,11 @@ chsh -s zsh
 
 ### Fonts & Colors
 
-Termux:Styling app install karo, phone me long-press karke color scheme aur font choose karo.
+Install the Termux:Styling app, then long-press the terminal screen to choose a color scheme and font.
 
-### Custom Prompt / Motd
+### Custom Prompt / Extra Keys
 
-`~/.termux/termux.properties` file edit karke extra-keys row customize kar sakte ho:
+Edit `~/.termux/termux.properties` to customize the extra-keys row:
 ```bash
 mkdir -p ~/.termux
 nano ~/.termux/termux.properties
@@ -519,7 +519,7 @@ termux-reload-settings
 
 ## Module 18 — GUI / Desktop in Termux
 
-Full Linux desktop (XFCE) chalana:
+Running a full Linux desktop (XFCE):
 
 ```bash
 pkg install x11-repo
@@ -527,9 +527,9 @@ pkg install xfce4 tigervnc
 vncserver
 ```
 
-Phone me VNC Viewer app install karo aur `localhost:1` (ya jo port diya ho) connect karo.
+Install a VNC Viewer app on your phone and connect to `localhost:1` (or the assigned port).
 
-Stop karne ke liye:
+To stop the VNC server:
 ```bash
 vncserver -kill :1
 ```
@@ -538,22 +538,22 @@ vncserver -kill :1
 
 ## Module 19 — Security & Networking Tools (Ethical Use)
 
-⚠️ **Sirf apne khud ke network/device par ya likhit permission ke saath legal security research ke liye use karo.** Bina permission kisi aur ke system par use karna illegal hai.
+**Use only on your own network/devices or with explicit written permission for legal security research.** Using these tools against systems without authorization is illegal.
 
 | Tool | Purpose |
 |---|---|
-| `nmap` | Network scanning — kaunse devices/ports open hain |
+| `nmap` | Network scanning — discover active hosts and open ports |
 | `tshark` | Network packet analyzer |
-| `hydra` | Password auditing (apne systems par) |
-| `sqlmap` | Apni khud ki web app me SQL injection testing |
+| `hydra` | Password auditing (on your own systems) |
+| `sqlmap` | SQL injection testing on your own web applications |
 
-**Example (apne router par):**
+**Example (on your own router):**
 ```bash
 pkg install nmap
 nmap -sV 192.168.1.1
 ```
 
-Detailed step-by-step exploitation guides is course ka part nahi hain — ye sirf tool-overview hai taaki aapko pata ho ye tools kis category me aate hain aur inhe kab (legally) use kiya jaata hai.
+Detailed exploitation guides are outside the scope of this course — this is strictly a tool overview so you know what each category does and when it is legally used.
 
 ---
 
@@ -561,18 +561,18 @@ Detailed step-by-step exploitation guides is course ka part nahi hain — ye sir
 
 | Problem | Solution |
 |---|---|
-| `pkg` command not found | Termux reinstall karo F-Droid se |
-| Storage access nahi mil raha | `termux-setup-storage` phir se chalao, Android permission allow karo |
-| Package install fail ho raha | `pkg update && pkg upgrade -y` phir try karo |
-| `Unable to locate package` | Repo mirror change karo: `termux-change-repo` |
-| Termux crash ho raha | RAM kam ho sakti hai — heavy tasks (compiling) ke liye `termux-wake-lock` use karo |
-| Python pip install fail | `pkg install clang python-dev` pehle install karo |
+| `pkg` command not found | Reinstall Termux from F-Droid |
+| Storage access denied | Run `termux-setup-storage` again and grant Android storage permission |
+| Package installation failing | Run `pkg update && pkg upgrade -y` and retry |
+| `Unable to locate package` | Switch repository mirror using `termux-change-repo` |
+| Termux crashing | Device may be low on RAM — use `termux-wake-lock` during heavy tasks |
+| Python pip install failing | Install `pkg install clang python-dev` first |
 
 ---
 
 ## Module 21 — Advanced Bash Scripting
 
-**Goal:** Bash ko sirf commands chalane ke liye nahi, balki real programming ke liye use karna seekho.
+**Goal:** Use Bash not just for running commands, but for real scripting and automation.
 
 ### Functions
 
@@ -590,7 +590,7 @@ greet "Termux User"
 ```bash
 fruits=("apple" "banana" "mango")
 echo "${fruits[0]}"        # apple
-echo "${fruits[@]}"        # sabhi elements
+echo "${fruits[@]}"        # all elements
 echo "${#fruits[@]}"       # array length
 ```
 
@@ -635,7 +635,7 @@ echo "Total args: $#"
 
 ## Module 22 — Linux Distros Inside Termux (proot-distro)
 
-Agar aapko poora Ubuntu/Debian/Kali/Alpine environment chahiye Termux ke andar (chroot jaisa, bina root ke):
+If you want a full Ubuntu/Debian/Kali/Alpine environment inside Termux (similar to chroot, without root):
 
 ```bash
 pkg install proot-distro
@@ -644,40 +644,40 @@ proot-distro install ubuntu
 proot-distro login ubuntu
 ```
 
-Login hone ke baad aap us distro ke andar `apt`, `sudo`, full package repos use kar sakte ho — jaise real Ubuntu machine.
+Once logged in, you can use `apt`, `sudo`, and full distribution repositories just like a standard Ubuntu machine.
 
-Exit karne ke liye: `exit`
-Distro remove karne ke liye: `proot-distro remove ubuntu`
+To exit: `exit`
+To remove a distro: `proot-distro remove ubuntu`
 
-**Use case:** Jab kisi tool ko sirf Debian/Ubuntu par test karna ho, ya jab Termux ke `pkg` repo me koi package na mile.
+**Use case:** When a tool only supports Debian/Ubuntu or is unavailable in Termux's `pkg` repository.
 
 ---
 
 ## Module 23 — Advanced Networking
 
-### SSH Key-Based Login (password-less)
+### SSH Key-Based Login (passwordless)
 
 ```bash
 pkg install openssh
 ssh-keygen -t ed25519
 ssh-copy-id user@remote-host
-ssh user@remote-host   # ab password nahi maangega
+ssh user@remote-host   # will no longer ask for a password
 ```
 
 ### Port Forwarding / SSH Tunneling
 
 ```bash
-# Local port 8080 ko remote server ke port 80 se forward karo
+# Forward local port 8080 to port 80 on the remote server
 ssh -L 8080:localhost:80 user@remote-host
 ```
 
-### Reverse Shell Concept (educational, apne systems par hi test karo)
+### Reverse Shell Concept (educational, test only on your own systems)
 
-Reverse tunneling samajhna important hai networking ke liye, lekin isko sirf **apne khud ke test lab/servers** par try karo.
+Understanding reverse tunneling is important for networking, but only test it on **your own lab/test servers**.
 
-### Simple VPN awareness
+### Simple VPN Awareness
 
-Termux khud VPN server nahi chalata, but `wireguard-tools` package se WireGuard client config manage kar sakte ho:
+Termux does not host a VPN server natively, but you can manage WireGuard client configurations using `wireguard-tools`:
 
 ```bash
 pkg install wireguard-tools
@@ -687,9 +687,9 @@ pkg install wireguard-tools
 
 ## Module 24 — Automation with Termux:Tasker & Widgets
 
-- **Termux:Widget** (F-Droid se install karo) → `~/.shortcuts/` folder me script daalo, home screen se ek-tap run hoga
-- **Termux:Tasker** → Tasker app ke saath integrate karke triggers (jaise "jab charging start ho") par scripts chala sakte ho
-- **Termux:Boot** → phone restart hone par scripts auto-run karne ke liye
+- **Termux:Widget** (install from F-Droid) → place scripts in `~/.shortcuts/` to run them with one tap from your home screen
+- **Termux:Tasker** → integrate with Tasker to trigger scripts on events (e.g., when charging starts)
+- **Termux:Boot** → auto-run scripts when the device boots
 
 ```bash
 mkdir -p ~/.shortcuts
@@ -701,7 +701,7 @@ chmod +x ~/.shortcuts/backup.sh
 
 ## Module 25 — Building & Publishing Your Own CLI Tool
 
-**Goal:** Ek chhota Python CLI tool banao aur usse PyPI par publish karo (jaisa `pkgwrap` type tools hote hain).
+**Goal:** Build a small Python CLI tool and publish it to PyPI.
 
 ```bash
 pkg install python
@@ -725,7 +725,7 @@ pip install dist/mytool-0.1.0-py3-none-any.whl
 mytool --help
 ```
 
-Publish (account chahiye pypi.org par):
+Publish (requires a pypi.org account):
 ```bash
 twine upload dist/*
 ```
@@ -734,7 +734,7 @@ twine upload dist/*
 
 ## Module 26 — Service Management (systemd-style with termux-services)
 
-Termux me traditional `systemd` nahi hota, lekin `termux-services` isi jaisa kaam deta hai:
+Termux does not include traditional `systemd`, but `termux-services` provides similar functionality:
 
 ```bash
 pkg install termux-services
@@ -744,7 +744,7 @@ sv down sshd
 sv status sshd
 ```
 
-Isse aap apne background services (SSH server, cron, custom daemons) ko manage kar sakte ho jaise ek real Linux server par.
+This lets you manage background services (SSH server, cron, custom daemons) just like on a standard Linux server.
 
 ---
 
@@ -755,7 +755,7 @@ pkg install python
 pip install numpy pandas scikit-learn
 ```
 
-Chhota example:
+Small example:
 ```python
 from sklearn.linear_model import LinearRegression
 import numpy as np
@@ -767,13 +767,13 @@ model = LinearRegression().fit(X, y)
 print(model.predict([[5]]))   # Output: ~10
 ```
 
-TensorFlow Lite jaise heavy frameworks phone ki RAM/CPU ke hisaab se limited chalte hain — chhote models/experiments ke liye theek hai, production training ke liye nahi.
+Heavy frameworks like TensorFlow Lite are limited by phone RAM/CPU — suitable for small models and experiments, not large-scale production training.
 
 ---
 
 ## Module 28 — Full Stack Mini Project (LAMP-style)
 
-Ek complete backend stack Termux me chalao:
+Run a complete backend stack in Termux:
 
 ```bash
 pkg install php sqlite mariadb
@@ -782,9 +782,9 @@ echo "<?php echo 'Hello from Termux Server'; ?>" > index.php
 php -S 0.0.0.0:8080
 ```
 
-Phone ke browser me open karo: `http://localhost:8080`
+Open in your phone's browser: `http://localhost:8080`
 
-Database ke saath:
+With a database:
 ```bash
 sqlite3 data.db "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);"
 sqlite3 data.db "INSERT INTO users (name) VALUES ('Test User');"
@@ -795,52 +795,52 @@ sqlite3 data.db "SELECT * FROM users;"
 
 ## Module 29 — Interview / Real-World Troubleshooting Practice
 
-Ye scenarios khud solve karke practice karo (ye asli developer/sysadmin interviews me poochhe jaate hain):
+Practice solving these scenarios yourself (commonly asked in developer and sysadmin interviews):
 
-| Scenario | Command/Concept expected |
+| Scenario | Expected Command / Concept |
 |---|---|
-| Disk full ho gayi hai, kaunsa folder bada hai pata karo | `du -sh */ \| sort -rh` |
-| Ek process port 8080 use kar raha hai, use band karo | `lsof -i :8080` then `kill -9 PID` |
-| File me kisi specific word ka count nikaalo | `grep -c "word" file.txt` |
-| Do files ka difference dekho | `diff file1 file2` |
-| Background me chal rahe process ko dekhkar band karo | `ps aux \| grep name` then `kill PID` |
-| Ek script har 5 minute me chale | Cron: `*/5 * * * * bash script.sh` |
+| Disk is full; find which folder is largest | `du -sh */ \| sort -rh` |
+| A process is using port 8080; stop it | `lsof -i :8080` then `kill -9 PID` |
+| Count occurrences of a specific word in a file | `grep -c "word" file.txt` |
+| Compare differences between two files | `diff file1 file2` |
+| Find and terminate a background process | `ps aux \| grep name` then `kill PID` |
+| Run a script every 5 minutes | Cron: `*/5 * * * * bash script.sh` |
 
 ---
 
 ## Module 30 — Working with APIs (curl + jq)
 
-Real-world scripts aksar kisi API se data leke kaam karte hain. Yahan seekhoge kaise.
+Real-world scripts often fetch and process data from APIs. Here is how:
 
 ```bash
 pkg install curl jq
 ```
 
-**Example: Weather data ek API se fetch karo**
+**Example: Fetch weather data from an API**
 ```bash
-curl -s "https://wttr.in/Jodhpur?format=3"
+curl -s "https://wttr.in/London?format=3"
 ```
 
-**Example: JSON response ko parse karo**
+**Example: Parse a JSON response**
 ```bash
 curl -s "https://api.github.com/users/torvalds" | jq '.name, .public_repos, .followers'
 ```
 
 `jq` cheatsheet:
-| Syntax | Kaam |
+| Syntax | Purpose |
 |---|---|
-| `jq '.'` | Pura JSON pretty-print karo |
-| `jq '.key'` | Ek field nikaalo |
-| `jq '.[0]'` | Array ka pehla element |
-| `jq '.[] .name'` | Har object me se ek field nikaalo |
+| `jq '.'` | Pretty-print entire JSON |
+| `jq '.key'` | Extract a single field |
+| `jq '.[0]'` | First element of an array |
+| `jq '.[] .name'` | Extract a field from each object |
 
 ---
 
 ## Module 31 — Real-World Mini Projects
 
-Ab tak seekhi cheezon ko combine karke chhote real tools banate hain:
+Combine what you have learned to build practical mini-tools:
 
-### Project 1: Telegram Notification Bot (bina coding heavy)
+### Project 1: Telegram Notification Bot (Minimal Code)
 
 ```bash
 pkg install curl
@@ -849,18 +849,18 @@ CHAT_ID="your_chat_id"
 
 curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
   -d chat_id="$CHAT_ID" \
-  -d text="Termux se message aa raha hai!"
+  -d text="Message from Termux!"
 ```
-(BotFather se apna bot token lo, `@userinfobot` se apna chat_id lo)
+(Get your bot token from `@BotFather` and your chat ID from `@userinfobot`)
 
 ### Project 2: Daily Weather Notifier (cron + termux-api)
 
 ```bash
 #!/bin/bash
-weather=$(curl -s "https://wttr.in/Jodhpur?format=3")
-termux-notification --title "Aaj ka Mausam" --content "$weather"
+weather=$(curl -s "https://wttr.in/London?format=3")
+termux-notification --title "Today's Weather" --content "$weather"
 ```
-Isko cron me daily 7 baje chalane ke liye:
+Schedule it in cron to run daily at 7:00 AM:
 ```
 0 7 * * * bash ~/weather_notify.sh
 ```
@@ -904,36 +904,36 @@ echo "Downloads organized!"
 
 ## Module 32 — Termux + Docker / Containers
 
-**Sach baat:** Stock (non-rooted) Android par **real Docker daemon nahi chalta** — kyunki Docker ko Linux kernel ke `cgroups` aur `namespaces` chahiye jo bina root ke Android kernel expose nahi karta. Lekin container-jaisa isolation paane ke 3 practical tareeke hain:
+**Fact:** Stock (non-rooted) Android **cannot run a native Docker daemon** — Docker requires Linux kernel `cgroups` and `namespaces`, which Android does not expose without root. However, there are 3 practical ways to get container-like isolation:
 
-### Option A: proot-distro (already covered Module 22) — sabse aasan
+### Option A: proot-distro (covered in Module 22) — Easiest
 ```bash
 pkg install proot-distro
 proot-distro install ubuntu
 proot-distro login ubuntu
 ```
-Ye "container jaisa" isolated filesystem deta hai (namespaces ke bina, proot ke through) — development/testing ke liye kaafi hai.
+Provides an isolated container-like filesystem (via proot without namespaces) — sufficient for development and testing.
 
-### Option B: Remote Docker via SSH (asli Docker chahiye to)
-Apne PC/VPS par Docker chalao, Termux se sirf control karo:
+### Option B: Remote Docker via SSH (For Real Docker)
+Run Docker on your PC/VPS and control it from Termux:
 ```bash
 pkg install openssh
 ssh user@your-server
-# server par docker commands chalao
+# Run docker commands on the remote server
 docker ps
 docker run -it ubuntu bash
 ```
-Ya Docker context use karke local Termux se remote daemon control karo:
+Or use Docker contexts to control the remote daemon from Termux:
 ```bash
 docker context create remote --docker "host=ssh://user@your-server"
 docker context use remote
 docker ps
 ```
 
-### Option C: Rooted device (advanced, risky)
-Agar phone rooted hai aur custom kernel support karta hai, tab hi native Docker/Podman chalne ke chances hain — ye course ka scope nahi hai kyunki rooting risk bharra kaam hai.
+### Option C: Rooted Device (Advanced, Risky)
+Only on a rooted phone with custom kernel support can native Docker/Podman run — this is outside the course scope due to rooting risks.
 
-**Practical suggestion:** Learning/dev ke liye Option A (proot-distro) use karo; production containers ke liye Option B (remote server) sabse reliable hai.
+**Practical recommendation:** Use Option A (`proot-distro`) for learning/dev, and Option B (remote server) for production containers.
 
 ---
 
@@ -946,33 +946,33 @@ pkg install termux-api
 ```
 
 ```bash
-# Bolo aur text me convert ho jaayega
+# Speak and convert voice to text
 termux-speech-to-text
 
-# Text ko bulwao
-termux-tts-speak "Namaste, main Termux hoon"
+# Speak text aloud
+termux-tts-speak "Hello, I am Termux"
 ```
 
-### Chhota Voice-Command Script
+### Simple Voice-Command Script
 
 ```bash
 #!/bin/bash
 text=$(termux-speech-to-text)
-echo "Aapne kaha: $text"
+echo "You said: $text"
 
 if [[ "$text" == *"time"* ]]; then
-  termux-tts-speak "Abhi time hai $(date +%H:%M)"
+  termux-tts-speak "The current time is $(date +%H:%M)"
 elif [[ "$text" == *"battery"* ]]; then
   level=$(termux-battery-status | jq '.percentage')
-  termux-tts-speak "Battery $level percent hai"
+  termux-tts-speak "Battery is at $level percent"
 else
-  termux-tts-speak "Maaf kijiye, samajh nahi aaya"
+  termux-tts-speak "Sorry, I did not understand"
 fi
 ```
 
-### Local LLM Chalana (Offline AI, chhote models)
+### Running a Local LLM (Offline AI, Small Models)
 
-Bade AI models phone par chalna mushkil hai, lekin `llama.cpp` jaisa lightweight engine chhote **quantized (GGUF)** models chala sakta hai:
+Large AI models are difficult to run on phones, but lightweight engines like `llama.cpp` can run small **quantized (GGUF)** models:
 
 ```bash
 pkg install git cmake clang
@@ -981,13 +981,13 @@ cd llama.cpp
 cmake -B build
 cmake --build build --config Release
 ```
-Fir ek chhota GGUF model (jaise 1B-3B parameter wala) download karke:
+Then download a small GGUF model (such as 1B–3B parameters) and run:
 ```bash
-./build/bin/llama-cli -m model.gguf -p "Termux ke baare me batao"
+./build/bin/llama-cli -m model.gguf -p "Explain Termux briefly"
 ```
-⚠️ RAM/storage ki limit hoti hai — sirf **chhote (1B-3B) quantized models** hi realistically phone par chalte hain, bade models (7B+) slow ya crash ho sakte hain low-RAM devices par.
+RAM and storage are limited — only **small (1B–3B) quantized models** run reliably on phones; larger models (7B+) may be slow or crash on low-RAM devices.
 
-### Cloud AI API Use Karna (jab internet ho)
+### Using Cloud AI APIs (When Online)
 
 ```bash
 pkg install python
@@ -1008,9 +1008,9 @@ print(response.json())
 
 ## Module 34 — Android App Development from Termux (Build an APK)
 
-⚠️ **Realistic expectation set karna zaroori hai:** Termux full **Android Studio** replace nahi karta — RAM/storage limits ki wajah se — lekin **chhote/simple APKs** command-line se banana possible hai.
+**Setting realistic expectations:** Termux does not replace full **Android Studio** due to RAM and storage limits, but building **small/simple APKs** from the command line is possible.
 
-### Method A: Python apps → APK via Buildozer (proot-distro ke andar, recommended)
+### Method A: Python Apps -> APK via Buildozer (Inside proot-distro, Recommended)
 
 ```bash
 proot-distro install ubuntu
@@ -1018,32 +1018,32 @@ proot-distro login ubuntu
 apt update && apt install -y python3-pip git zip openjdk-17-jdk
 pip install buildozer cython
 ```
-Ek Kivy Python app folder me:
+Inside a Kivy Python app folder:
 ```bash
 buildozer init
 buildozer -v android debug
 ```
-Output APK `bin/` folder me milega. ⚠️ Ye process **bahut storage (5-10GB+) aur time** leta hai — powerful phone (6GB+ RAM) recommended hai.
+The output APK will be in `bin/`. This process takes **significant storage (5–10GB+) and time** — a device with 6GB+ RAM is recommended.
 
-### Method B: Native tools directly Termux me (chhote/manual APKs ke liye)
+### Method B: Native Tools Directly in Termux (Small/Manual APKs)
 
 ```bash
 pkg install aapt apksigner dx ecj openjdk-17
 ```
-Ye tools manually `.apk` package karne, sign karne ke liye use hote hain — ye advanced/educational route hai, real projects ke liye Method A behtar hai.
+These tools are used to manually package and sign `.apk` files — an advanced/educational route; Method A is better for real projects.
 
-### Method C: Gradle-based Android project build karna
+### Method C: Building a Gradle-Based Android Project
 
-Agar aapke paas already ek Android project (Java/Kotlin, Gradle) hai:
+If you already have an Android project (Java/Kotlin, Gradle):
 ```bash
 pkg install openjdk-17
-proot-distro login ubuntu   # Android SDK ke saath better compatibility ke liye
+proot-distro login ubuntu   # for better Android SDK compatibility
 cd my-android-project
 ./gradlew assembleDebug
 ```
 Output: `app/build/outputs/apk/debug/app-debug.apk`
 
-**Sacchai:** Complex/large Android apps build karna phone par slow aur resource-heavy hota hai. Chhote personal projects/learning ke liye theek hai, professional development ke liye laptop/PC hi best rahega.
+**Reality check:** Building large Android apps on a phone is slow and resource-heavy. Great for small personal projects and learning; for professional development, a laptop/PC is best.
 
 ---
 
@@ -1051,10 +1051,10 @@ Output: `app/build/outputs/apk/debug/app-debug.apk`
 
 **Project: Auto-Backup Script**
 
-Ek script banao jo:
-1. `~/storage/downloads` ke files ko zip kare
-2. Zip file ko ek backup folder me move kare
-3. Termux notification bheje jab complete ho jaaye
+Create a script that:
+1. Zips files in `~/storage/downloads`
+2. Moves the zip file into a backup folder
+3. Sends a Termux notification when complete
 
 ```bash
 #!/bin/bash
@@ -1064,32 +1064,29 @@ zip -r ~/backups/backup_$DATE.zip ~/storage/downloads
 termux-notification --title "Backup Complete" --content "Backup saved: backup_$DATE.zip"
 ```
 
-Isko `cron` ke through daily automate karo — Module 12 dekho.
+Automate it daily via `cron` — see Module 12.
 
 ---
 
 ## Module 36 — Next Steps
 
-- `man command` ya `command --help` se har command ki full detail padho
-- Roz 3-5 naye commands practice karo
-- Apna GitHub repo banao aur scripts push karte raho
-- Termux community: Reddit r/termux, official Termux Wiki (https://wiki.termux.com)
-- Is repo ke A-Z command list (`commands/A.md` se `Z.md`) ko reference ki tarah use karo
+- Read full command manuals with `man command` or `command --help`
+- Practice 3–5 new commands every day
+- Create your own GitHub repository and push your scripts
+- Termux community: Reddit `r/termux`, official Termux Wiki (https://wiki.termux.com)
+- Use this repository's A–Z command list (`commands/A.md` through `Z.md`) as your reference
 
 ---
 
----
----
+# APPENDIX — Complete Reference
 
-# 📎 APPENDIX — Complete Reference (Sab Kuch Ek Jagah)
+> This section is designed so that after completing the course, you have every essential reference in one place.
 
-> Ye section is liye hai taaki course padhne ke baad aapko **kahin aur na jaana pade**. Har chhoti-badi detail yahan hai.
-
-## 📑 Appendix Table of Contents
+## Appendix Table of Contents
 
 - [A1. Termux Directory Structure Explained](#a1-termux-directory-structure-explained)
 - [A2. Complete Keyboard & Editor Shortcuts](#a2-complete-keyboard--editor-shortcuts)
-- [A3. Glossary — Har Term Ka Matlab](#a3-glossary--har-term-ka-matlab)
+- [A3. Glossary — Key Terms](#a3-glossary--key-terms)
 - [A4. Frequently Asked Questions (FAQ)](#a4-frequently-asked-questions-faq)
 - [A5. Common Error Messages & Fixes](#a5-common-error-messages--fixes)
 - [A6. Essential Package List (by Category)](#a6-essential-package-list-by-category)
@@ -1102,21 +1099,21 @@ Isko `cron` ke through daily automate karo — Module 12 dekho.
 
 ## A1. Termux Directory Structure Explained
 
-Termux apna poora "Linux system" ek sandboxed folder ke andar rakhta hai — asli Android system files ko touch nahi karta.
+Termux keeps its entire Linux-like environment inside a sandboxed folder — it does not touch actual Android system files.
 
-| Path | Kya hai |
+| Path | Description |
 |---|---|
-| `$PREFIX` (= `/data/data/com.termux/files/usr`) | Termux ka "root" — yahi par saare installed packages, binaries, libraries hote hain |
-| `$HOME` (= `/data/data/com.termux/files/home`) | Aapka personal home folder — jahan aap scripts/projects rakhte ho |
-| `$PREFIX/bin` | Saare installed commands/binaries (jaise `python`, `git`) yahan hote hain |
+| `$PREFIX` (`=/data/data/com.termux/files/usr`) | Termux system root — holds all installed packages, binaries, and libraries |
+| `$HOME` (`=/data/data/com.termux/files/home`) | Your personal home folder — store your scripts and projects here |
+| `$PREFIX/bin` | All installed commands/binaries (such as `python`, `git`) |
 | `$PREFIX/etc` | Configuration files |
 | `$PREFIX/lib` | Shared libraries |
-| `~/storage/` | `termux-setup-storage` ke baad banta hai — phone ki actual storage (Downloads, DCIM, etc.) se linked |
-| `~/.termux/` | Termux ki apni settings — `termux.properties`, `font.ttf`, `colors.properties`, `boot/` scripts |
-| `~/.bashrc` / `~/.zshrc` | Shell startup file — yahan aliases, exports likhte ho |
-| `/sdcard/` | Direct nahi milta bina permission ke — isiliye `~/storage/` use karte hain |
+| `~/storage/` | Created after `termux-setup-storage` — linked to actual phone storage (Downloads, DCIM, etc.) |
+| `~/.termux/` | Termux settings — `termux.properties`, `font.ttf`, `colors.properties`, `boot/` scripts |
+| `~/.bashrc` / `~/.zshrc` | Shell startup files — place aliases and exports here |
+| `/sdcard/` | Not directly accessible without permissions — use `~/storage/` instead |
 
-**Important:** Termux uninstall/clear-data karne par `$HOME` aur `$PREFIX` dono delete ho jaate hain — isliye zaroori files ko `~/storage/downloads` (actual phone storage) me copy karke rakho.
+**Important:** Uninstalling or clearing Termux data deletes both `$HOME` and `$PREFIX` — always copy important files to `~/storage/downloads` (actual phone storage).
 
 ```bash
 echo $PREFIX
@@ -1131,9 +1128,9 @@ echo $HOME
 
 | Action | Shortcut |
 |---|---|
-| Cancel running command | `Ctrl + C` (ya Volume Down + C) |
+| Cancel running command | `Ctrl + C` (or Volume Down + C) |
 | Clear screen | `Ctrl + L` |
-| Search command history | `Ctrl + R` phir type karo |
+| Search command history | `Ctrl + R` then type |
 | Move to line start / end | `Ctrl + A` / `Ctrl + E` |
 | Delete word backward | `Ctrl + W` |
 | Suspend process (background) | `Ctrl + Z` (resume: `fg`) |
@@ -1180,7 +1177,7 @@ echo $HOME
 
 ### Customizing Extra Keys Row
 
-`~/.termux/termux.properties` me:
+In `~/.termux/termux.properties`:
 
 ```
 extra-keys = [ \
@@ -1188,82 +1185,82 @@ extra-keys = [ \
   ['TAB','CTRL','ALT','LEFT','DOWN','RIGHT','PGDN'] \
 ]
 ```
-Apply karne ke liye: `termux-reload-settings`
+To apply changes: `termux-reload-settings`
 
 ---
 
-## A3. Glossary — Har Term Ka Matlab
+## A3. Glossary — Key Terms
 
-| Term | Matlab (simple words me) |
+| Term | Meaning |
 |---|---|
-| **Shell** | Wo program jo aapke commands leke unhe execute karta hai (Termux default: `bash`) |
-| **Package** | Ek software/tool jo `pkg install` se milta hai |
-| **Repository (repo)** | Server jahan se packages download hote hain |
-| **Binary** | Ek executable program file |
-| **Root** | Android ka full-access admin mode — Termux ko root ki zaroorat nahi |
-| **Root directory `/`** | Linux file system ka sabse upar wala folder |
-| **PATH** | Wo list jahan shell dhoondti hai ki koi command kahan hai |
-| **Environment variable** | Ek naam-value pair jo pura system use kar sakta hai (jaise `$HOME`) |
-| **Daemon/Service** | Background me chalne wala program (jaise SSH server) |
-| **Repository clone** | GitHub se code apne device par copy karna |
-| **Commit** | Git me ek "save point" changes ka |
-| **Shell script** | `.sh` file jisme commands sequence me likhe hote hain, ek saath run karne ke liye |
-| **Chroot / proot** | Ek isolated mini Linux environment ke andar dusra Linux chalane ka tarika (root ke bina proot use hota hai) |
-| **API** | Do programs ke beech data exchange karne ka standard tarika |
-| **Port** | Network communication ka ek "channel number" (jaise 8080, 22, 443) |
-| **Localhost** | Aapka apna hi device (`127.0.0.1`) |
+| **Shell** | The program that reads and executes your commands (Termux default: `bash`) |
+| **Package** | Software/tool installed via `pkg install` |
+| **Repository (repo)** | Server from which packages are downloaded |
+| **Binary** | An executable program file |
+| **Root** | Android's full-access admin mode — Termux does not require root |
+| **Root directory `/`** | Top-level directory of the Linux filesystem |
+| **PATH** | List of directories where the shell searches for commands |
+| **Environment variable** | A named value accessible system-wide (e.g., `$HOME`) |
+| **Daemon/Service** | A program running in the background (e.g., SSH server) |
+| **Repository clone** | Copying a code repository from GitHub to your device |
+| **Commit** | A saved snapshot of changes in Git |
+| **Shell script** | A `.sh` file containing sequential commands to run together |
+| **Chroot / proot** | Running an isolated Linux environment inside another (`proot` works without root) |
+| **API** | A standard way for two programs to exchange data |
+| **Port** | A network communication endpoint number (e.g., 8080, 22, 443) |
+| **Localhost** | Your own device (`127.0.0.1`) |
 
 ---
 
 ## A4. Frequently Asked Questions (FAQ)
 
-**Q: Termux Play Store se install karu ya F-Droid se?**
-A: Hamesha **F-Droid** ya GitHub Releases se. Play Store version 2021 se update band ho chuka hai aur bahut sare packages usme kaam nahi karte.
+**Q: Should I install Termux from Play Store or F-Droid?**
+A: Always use **F-Droid** or GitHub Releases. The Play Store version stopped receiving updates in 2021 and many packages fail on it.
 
-**Q: Termux ke liye root chahiye kya?**
-A: Nahi. Termux bina root ke poora chalta hai. Root sirf kuch advanced/system-level tasks ke liye chahiye hota hai (optional).
+**Q: Does Termux require root access?**
+A: No. Termux runs fully without root. Root is only needed for optional system-level tasks.
 
-**Q: Termux band karne se background scripts ruk jaate hain?**
-A: Haan, agar `termux-wake-lock` use nahi kiya to Android battery-optimization ke wajah se app ko kill kar sakta hai. Long tasks ke liye `termux-wake-lock` chalao aur Android settings me Termux ko "battery optimization se exclude" karo.
+**Q: Why do background scripts stop when I close Termux?**
+A: Without `termux-wake-lock`, Android battery optimization may kill background processes. Run `termux-wake-lock` for long tasks and exclude Termux from battery optimization in Android settings.
 
-**Q: `pkg` aur `apt` me kya farak hai?**
-A: `pkg` `apt` ka hi ek wrapper hai jo Termux ke liye extra helpful defaults deta hai (jaise auto-mirror select karna). Dono almost same kaam karte hain.
+**Q: What is the difference between `pkg` and `apt`?**
+A: `pkg` is a wrapper around `apt` that adds Termux-friendly defaults (such as automatic mirror selection).
 
-**Q: Termux me Play Store ke apps chala sakte hain?**
-A: Nahi, Termux Linux command-line environment hai, Android APKs ke liye nahi. Uske liye emulators/waydroid alag cheez hai.
+**Q: Can I run Play Store apps inside Termux?**
+A: No, Termux is a Linux command-line environment, not an Android APK runner.
 
-**Q: Storage access nahi mil raha?**
-A: `termux-setup-storage` chalao aur Android system permission popup me "Allow" dabao. Agar popup nahi aata, App Info → Permissions → Storage manually enable karo.
+**Q: Why is storage access not working?**
+A: Run `termux-setup-storage` and tap "Allow" on the Android permission prompt. If no prompt appears, enable Storage permission manually in App Info → Permissions.
 
-**Q: `python` install kiya but `pip` "command not found" bol raha hai?**
-A: Naye Termux versions me `pip` `python` ke saath hi aata hai. `pkg install python` phir se try karo, ya `python -m ensurepip` chalao.
+**Q: I installed `python`, why does `pip` say "command not found"?**
+A: On recent Termux versions, `pip` is bundled with `python`. Re-run `pkg install python` or run `python -m ensurepip`.
 
-**Q: Termux se WhatsApp/Instagram automation kar sakte hain?**
-A: Kuch limited automation (jaise notification reading via Termux:API) possible hai, lekin full automation Android ke security restrictions ki wajah se risky/unreliable hai aur apps ke Terms of Service todh sakta hai.
+**Q: Can I automate WhatsApp/Instagram from Termux?**
+A: Limited automation (such as reading notifications via Termux:API) is possible, but full app automation is unreliable due to Android security restrictions and may violate app Terms of Service.
 
-**Q: Ek se zyada Termux sessions kaise use karein?**
-A: Left edge se swipe karo → naya session "+" se banao. Sessions ke beech switch karne ke liye phir se swipe karo.
+**Q: How do I use multiple Termux sessions?**
+A: Swipe from the left edge and tap `+` to open a new session. Swipe again to switch between sessions.
 
-**Q: Termux data kaise backup karein naye phone me?**
-A: Neeche **A7. Backup, Restore & Uninstall** section dekho.
+**Q: How do I back up Termux data to a new phone?**
+A: See **A7. Backup, Restore & Uninstall** below.
 
 ---
 
 ## A5. Common Error Messages & Fixes
 
-| Error Message | Kyun aata hai | Fix |
+| Error Message | Cause | Fix |
 |---|---|---|
-| `E: Unable to locate package X` | Repo list outdated ya galat mirror | `pkg update` phir try karo; ya `termux-change-repo` |
-| `Permission denied` | File executable nahi hai ya wrong ownership | `chmod +x file.sh` |
-| `bash: command not found` | Package install nahi hai ya PATH me nahi | `pkg install <package>` |
-| `No space left on device` | Storage full hai | `pkg clean`, `du -sh */` se bade folders dhundo aur delete karo |
-| `Failed to connect... Connection refused` | Server chal nahi raha ya galat port | Confirm karo server run ho raha hai + sahi port use ho raha hai |
-| `SyntaxError: invalid syntax` (Python) | Code me typo/indentation issue | Line number check karo jo error me diya gaya hai |
-| `fatal: not a git repository` | Us folder me `git init`/`git clone` nahi hua | `git init` ya sahi folder me jao |
-| `Unable to locate a Java Runtime` | Java installed nahi | `pkg install openjdk-17` |
-| `env: 'python': No such file or directory` | Shebang line galat hai script me | Script me `#!/data/data/com.termux/files/usr/bin/bash` use karo, ya `bash script.sh` se run karo |
-| `Read-only file system` | System folder me likhne ki koshish | `$HOME` ke andar hi kaam karo, system files edit mat karo |
-| `Could not resolve host` | Internet/DNS issue | `ping 8.8.8.8` check karo; DNS ho to `ping google.com` try karo |
+| `E: Unable to locate package X` | Outdated package list or bad mirror | Run `pkg update` and retry, or run `termux-change-repo` |
+| `Permission denied` | File is not executable or wrong ownership | `chmod +x file.sh` |
+| `bash: command not found` | Package not installed or not in PATH | `pkg install <package>` |
+| `No space left on device` | Storage is full | Run `pkg clean` and check large folders with `du -sh */` |
+| `Failed to connect... Connection refused` | Server not running or wrong port | Confirm the server is running and the port is correct |
+| `SyntaxError: invalid syntax` (Python) | Typo or indentation error in code | Check the line number reported in the error |
+| `fatal: not a git repository` | `git init` or `git clone` was not run in that folder | Run `git init` or `cd` into the repository folder |
+| `Unable to locate a Java Runtime` | Java is not installed | `pkg install openjdk-17` |
+| `env: 'python': No such file or directory` | Incorrect shebang line in script | Use `#!/data/data/com.termux/files/usr/bin/bash` or run with `bash script.sh` |
+| `Read-only file system` | Attempting to write to a system folder | Work inside `$HOME` only; do not edit system files |
+| `Could not resolve host` | Internet or DNS issue | Check `ping 8.8.8.8`; if that works, test DNS with `ping google.com` |
 | `zip: not found` | zip package missing | `pkg install zip unzip` |
 
 ---
@@ -1305,22 +1302,22 @@ pkg install sqlite mariadb jq
 pkg install zsh tmux htop tree ncdu neofetch
 ```
 
-> Sab ek saath install karne ke liye upar wale sabhi commands chala do — ye almost ek complete dev environment bana dega.
+> Run the commands above together to set up a nearly complete development environment.
 
 ---
 
 ## A7. Backup, Restore & Uninstall Termux
 
-### Backup (naye phone me shift karne ke liye ya safety ke liye)
+### Backup (For Migrating to a New Phone or Safety)
 
 ```bash
 pkg install tar
 cd /data/data/com.termux/files
 tar -cvzf ~/storage/downloads/termux-backup.tar.gz home usr
 ```
-Ye backup `Downloads` folder me save ho jaayega — waha se aap use cloud/PC me copy kar sakte ho.
+The backup is saved to your `Downloads` folder — from there you can copy it to cloud storage or a PC.
 
-### Restore (naye Termux install me)
+### Restore (On a Fresh Termux Install)
 
 ```bash
 cd /data/data/com.termux/files
@@ -1329,14 +1326,14 @@ tar -xvzf ~/storage/downloads/termux-backup.tar.gz -C /data/data/com.termux/file
 
 ### Clean Uninstall
 
-1. Android **Settings → Apps → Termux → Uninstall**
-2. Agar companion apps (Termux:API, Termux:Styling, etc.) use kiye the, unhe bhi separately uninstall karo
-3. `~/storage/downloads/` me rakha backup delete **na** karo agar future me chahiye ho
+1. Open Android **Settings → Apps → Termux → Uninstall**
+2. If you installed companion apps (Termux:API, Termux:Styling, etc.), uninstall them separately
+3. Keep your backup in `~/storage/downloads/` if you need it later
 
-### Resetting Termux (bina uninstall kiye)
+### Resetting Termux (Without Uninstalling)
 
 ```bash
-# Sab kuch clear karke fresh start (dhyan se — ye sab delete kar dega)
+# Clear everything for a fresh start (warning: deletes all files in $HOME)
 rm -rf $HOME/*
 ```
 
@@ -1344,7 +1341,7 @@ rm -rf $HOME/*
 
 ## A8. Useful Aliases & One-Liner Commands
 
-`~/.bashrc` me daalne ke liye ready-made aliases:
+Ready-made aliases to add to `~/.bashrc`:
 
 ```bash
 alias update='pkg update && pkg upgrade -y'
@@ -1363,7 +1360,7 @@ alias ports='netstat -tulnp'
 alias weather='curl wttr.in'
 ```
 
-Activate karne ke liye:
+To activate:
 ```bash
 source ~/.bashrc
 ```
@@ -1371,19 +1368,19 @@ source ~/.bashrc
 **Handy one-liners:**
 
 ```bash
-# Apna public IP dekho
+# Check your public IP
 curl ifconfig.me
 
-# System info nicely dikhao
+# Display system info cleanly
 pkg install neofetch && neofetch
 
-# Kisi folder ka size dekho
+# Check folder size
 du -sh foldername/
 
-# Sabse bade 10 files dhoondo current folder me
+# Find the 10 largest files in the current folder
 find . -type f -exec du -h {} + | sort -rh | head -10
 
-# Live weather terminal me
+# Live weather in terminal
 curl wttr.in
 ```
 
@@ -1393,12 +1390,12 @@ curl wttr.in
 
 | Feature | Termux | UserLAnd | Termux:X11 | Cloud Shell (SSH to VPS) |
 |---|---|---|---|---|
-| Root chahiye? | ❌ Nahi | ❌ Nahi | ❌ Nahi | ❌ Nahi (remote hai) |
-| Native performance | ✅ Fast | ⚠️ Thoda slow (extra layer) | ✅ Fast | Depends on VPS |
-| Full GUI Desktop | ⚠️ VNC ke through | ✅ Built-in | ✅ Native X11 | ❌ (SSH-only usually) |
-| Offline use | ✅ Haan | ✅ Haan | ✅ Haan | ❌ Internet chahiye |
-| Setup difficulty | Easy | Easy | Medium | Medium (server rent karna padta hai) |
-| Best for | Learning, scripting, dev | Full distro experience | GUI apps + dev | Production-grade hosting |
+| Root required? | No | No | No | No (remote) |
+| Native performance | Fast | Slower (extra layer) | Fast | Depends on VPS |
+| Full GUI Desktop | Via VNC | Built-in | Native X11 | No (SSH-only usually) |
+| Offline use | Yes | Yes | Yes | No (requires internet) |
+| Setup difficulty | Easy | Easy | Medium | Medium (requires VPS) |
+| Best for | Learning, scripting, dev | Full distro experience | GUI apps + dev | Production hosting |
 
 ---
 
@@ -1424,10 +1421,6 @@ BACKUP            tar -cvzf backup.tar.gz $HOME $PREFIX
 
 ---
 
-### 🎯 Contribution
+### Contribution
 
-Isko apne repo me `COURSE.md` ya `LEARNING_PATH.md` ke साथ merge/replace kar sakte hain. README.md ke "Repository Navigation" table me ek row add kar dena:
-
-```markdown
-| [Zero to Hero Course](https://github.com/trmxvibs/termux-commands/blob/main/TERMUX_ZERO_TO_HERO.md) | Complete beginner → advanced course |
-```
+You can also explore the staged roadmap in [`LEARNING_PATH.md`](LEARNING_PATH.md) or practice interactively on the [GitHub Pages Web App](https://trmxvibs.github.io/termux-commands/).
