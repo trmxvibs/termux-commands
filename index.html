@@ -28,6 +28,7 @@
     </nav>
 
     <div class="topbar-actions">
+      <div id="google_translate_element" class="translate-box"></div>
       <span class="stat-pill" id="commandCount">153 Commands</span>
       <button class="auth-btn" id="openAuthBtn">Sign In</button>
       <a class="gh-link" href="https://github.com/trmxvibs/termux-commands" target="_blank" rel="noopener">
@@ -173,19 +174,32 @@
         <div class="result-stat"><span>Status</span><strong id="resultStatus">-</strong></div>
       </div>
       <div id="certificatePreviewWrap" class="hidden">
-        <div class="certificate-box" id="certificateBox">
-          <div class="cert-border">
-            <p class="cert-kicker">CERTIFICATE OF COMPLETION</p>
-            <h3 class="cert-title">Termux &amp; Linux CLI Mastery</h3>
-            <p class="cert-sub">This certifies that</p>
-            <h2 class="cert-user" id="certUserName">Student Name</h2>
-            <p class="cert-desc">has successfully passed the Termux Commands Certification Exam with <strong id="certScoreText">0%</strong> (Grade <strong id="certGradeText">A</strong>).</p>
-            <div class="cert-meta">
-              <div><span>Issued By</span><strong id="certIssuer">trmxvibs</strong></div>
-              <div><span>Issue Date</span><strong id="certDate">2026-12-06</strong></div>
-              <div><span>Certificate ID</span><strong id="certId">TRMX-0000</strong></div>
+        <div class="certificate-box univ-cert" id="certificateBox">
+          <div class="univ-border-outer">
+            <div class="univ-border-inner">
+              <div class="univ-header">
+                <div class="univ-seal">★</div>
+                <p class="univ-inst">TERMUX COMMANDS ACADEMY</p>
+                <p class="univ-kicker">OFFICIAL CERTIFICATE OF COMPLETION</p>
+              </div>
+              <p class="univ-presented">This is to certify that</p>
+              <h2 class="univ-user" id="certUserName">Student Name</h2>
+              <p class="univ-desc">
+                has successfully completed the Termux &amp; Linux CLI Mastery curriculum and passed the proctored certification examination with a score of
+                <strong id="certScoreText">0%</strong> (Grade: <strong id="certGradeText">A</strong>).
+              </p>
+              <div class="univ-footer">
+                <div class="univ-sig">
+                  <span class="sig-script" id="certIssuer">trmxvibs</span>
+                  <span class="sig-line">Authorized Signatory</span>
+                </div>
+                <div class="univ-meta-col">
+                  <span>Issue Date: <strong id="certDate">2026-12-06</strong></span>
+                  <span>Certificate ID: <strong id="certId">TRMX-0000</strong></span>
+                </div>
+              </div>
+              <p class="univ-verify-url">Verify authenticity: <span id="certVerifyLink"></span></p>
             </div>
-            <p class="cert-verify-url">Verify at: <span id="certVerifyLink"></span></p>
           </div>
         </div>
         <div class="cert-actions">
@@ -232,5 +246,14 @@
 
   <script src="assets/commands-data.js"></script>
   <script src="assets/app.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        { pageLanguage: "en", layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+        "google_translate_element"
+      );
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
