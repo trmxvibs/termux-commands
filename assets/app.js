@@ -664,9 +664,9 @@
     if (passed) {
       const userName = state.user?.name || "Termux Learner";
       const issueDate = new Date().toISOString().slice(0, 10);
-      const certId = `TRMX-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+      const certId = `LCU-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
       const payload = btoa(
-        unescape(encodeURIComponent(JSON.stringify({ id: certId, name: userName, score: pct, grade, date: issueDate, issuer: "trmxvibs" })))
+        unescape(encodeURIComponent(JSON.stringify({ id: certId, name: userName, score: pct, grade, date: issueDate, issuer: "Lokesh (trmxvibs) — Lokesh Cyber University" })))
       );
       const verifyUrl = `${location.origin}${location.pathname}?verify=${encodeURIComponent(payload)}`;
 
