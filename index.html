@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termux Commands — A–Z Reference &amp; Live Terminal</title>
+  <meta name="description" content="Interactive Termux A-Z command reference with a live browser-based Termux terminal simulator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">$_</span>
+      <div>
+        <h1>Termux Commands</h1>
+        <p class="subtitle">A–Z Reference &amp; Live Terminal Simulator</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="stat-pill" id="commandCount">153 Commands</span>
+      <a class="gh-link" href="https://github.com/trmxvibs/termux-commands" target="_blank" rel="noopener">
+        GitHub Repo ↗
+      </a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: Command Explorer -->
+    <section class="explorer-panel" aria-label="Command Explorer">
+      <div class="controls">
+        <div class="search-box">
+          <span class="search-icon">⌘</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search commands, descriptions, or examples (e.g. pkg, ls, ssh, termux)..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="alpha-bar" id="alphaBar" role="tablist" aria-label="Filter by letter">
+          <button class="alpha-btn active" data-letter="ALL">ALL</button>
+        </div>
+      </div>
+
+      <div class="commands-grid" id="commandsGrid"></div>
+    </section>
+
+    <!-- Right: Live Termux Terminal -->
+    <section class="terminal-panel" aria-label="Live Termux Terminal">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <span class="terminal-title">termux — u0_a189@localhost:~</span>
+        <div class="terminal-tools">
+          <button class="tool-btn" id="clearTermBtn" title="Clear terminal (Ctrl+L)">Clear</button>
+          <button class="tool-btn" id="helpTermBtn" title="Show available commands">Help</button>
+        </div>
+      </div>
+
+      <div class="quick-chips">
+        <button class="chip" data-cmd="help">help</button>
+        <button class="chip" data-cmd="neofetch">neofetch</button>
+        <button class="chip" data-cmd="ls -la">ls -la</button>
+        <button class="chip" data-cmd="pkg update">pkg update</button>
+        <button class="chip" data-cmd="termux-info">termux-info</button>
+        <button class="chip" data-cmd="termux-battery-status">battery</button>
+      </div>
+
+      <div class="terminal-body" id="terminalBody" tabindex="0">
+        <div class="terminal-output" id="terminalOutput"></div>
+        <div class="terminal-input-line">
+          <span class="prompt" id="terminalPrompt">u0_a189@localhost:~$</span>
+          <input
+            type="text"
+            id="terminalInput"
+            class="terminal-input"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            placeholder="Type a command (try 'help' or click ▶ Run on any card)..."
+          />
+        </div>
+      </div>
+
+      <!-- Termux-style Extra Keys Bar -->
+      <div class="extra-keys">
+        <button class="ek-btn" data-key="TAB">TAB</button>
+        <button class="ek-btn" data-key="UP">↑</button>
+        <button class="ek-btn" data-key="DOWN">↓</button>
+        <button class="ek-btn" data-key="CTRL_L">CTRL+L</button>
+        <button class="ek-btn" data-insert="pkg install ">pkg install</button>
+        <button class="ek-btn" data-insert=" | grep ">| grep</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/commands-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
