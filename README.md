@@ -41,6 +41,21 @@ This repo brings together:
 
 ---
 
+## 🌐 Live Website, Terminal & Certification
+
+Use the interactive web app directly on **GitHub Pages**: `https://trmxvibs.github.io/termux-commands/`
+
+- 💻 **Live Termux Terminal Simulator**: Practice `ls`, `cd`, `pkg`, `termux-info`, `neofetch`, and all **153 A–Z commands** right in your browser.
+- 📊 **Course Progress Tracker**: Sign in with Google, GitHub, or your name to track completed commands and remaining modules.
+- 🛡️ **Anti-Cheat Randomized Exam**: Every attempt generates 15 non-repeating questions (Passing: **33%**, Grades: `A+` to `D`, tab-switch & copy/paste protection).
+- 🎓 **Verifiable Certificate**: Earn a printable certificate issued by `trmxvibs` with a unique ID and `?verify=` verification link.
+
+![Live Terminal Preview](assets/screenshots/terminal-preview.svg)
+
+![Certificate Preview](assets/screenshots/certificate-preview.svg)
+
+---
+
 ## 🗂️ Full Repository Structure
 
 ```

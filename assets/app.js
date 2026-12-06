@@ -444,3 +444,345 @@
   bootBanner();
   renderCommands();
 })();
+
+
+// ==========================================
+// Academy: Auth, Course Progress, Anti-Cheat Exam & Verifiable Certificate
+// ==========================================
+(() => {
+  const COMMANDS = window.TERMUX_COMMANDS || [];
+  const STORAGE_KEY = "termux_academy_state_v1";
+
+  const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+    user: null,
+    completed: [],
+    lastCert: null,
+  };
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  // View Switching
+  const navTabs = document.querySelectorAll(".nav-tab");
+  const views = document.querySelectorAll(".view-section");
+
+  function switchView(viewId) {
+    navTabs.forEach((t) => t.classList.toggle("active", t.dataset.view === viewId));
+    views.forEach((v) => v.classList.toggle("active", v.id === viewId));
+    if (viewId === "courseView") renderCourseProgress();
+  }
+
+  navTabs.forEach((tab) => {
+    tab.addEventListener("click", () => switchView(tab.dataset.view));
+  });
+
+  document.getElementById("goToExamBtn")?.addEventListener("click", () => switchView("examView"));
+
+  // Auth Modal
+  const authModal = document.getElementById("authModal");
+  const openAuthBtn = document.getElementById("openAuthBtn");
+  const closeAuthBtn = document.getElementById("closeAuthBtn");
+  const authNameInput = document.getElementById("authNameInput");
+  const authSaveBtn = document.getElementById("authSaveBtn");
+
+  function updateAuthUI() {
+    if (state.user) {
+      openAuthBtn.textContent = `${state.user.name} (${state.user.provider})`;
+    } else {
+      openAuthBtn.textContent = "Sign In";
+    }
+  }
+
+  openAuthBtn?.addEventListener("click", () => authModal.classList.remove("hidden"));
+  closeAuthBtn?.addEventListener("click", () => authModal.classList.add("hidden"));
+
+  document.querySelectorAll(".provider-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const provider = btn.dataset.provider;
+      const entered = prompt(`Enter your ${provider} display name for your certificate:`);
+      if (entered && entered.trim()) {
+        state.user = { name: entered.trim(), provider };
+        saveState();
+        updateAuthUI();
+        authModal.classList.add("hidden");
+      }
+    });
+  });
+
+  authSaveBtn?.addEventListener("click", () => {
+    const name = authNameInput.value.trim();
+    if (!name) return;
+    state.user = { name, provider: "Local" };
+    saveState();
+    updateAuthUI();
+    authModal.classList.add("hidden");
+  });
+
+  // Track command runs from Explorer or Terminal
+  document.getElementById("commandsGrid")?.addEventListener("click", (e) => {
+    const runBtn = e.target.closest("[data-run]");
+    if (!runBtn) return;
+    const cmdName = runBtn.dataset.run.split(/\s+/)[0].toLowerCase();
+    if (!state.completed.includes(cmdName)) {
+      state.completed.push(cmdName);
+      saveState();
+    }
+  });
+
+  // Course Progress
+  function renderCourseProgress() {
+    const total = COMMANDS.length || 153;
+    const doneCount = state.completed.length;
+    const pct = Math.min(100, Math.round((doneCount / total) * 100));
+    document.getElementById("progressText").textContent = `${doneCount} / ${total} Commands Completed (${pct}%)`;
+    document.getElementById("remainingText").textContent = `${Math.max(0, total - doneCount)} remaining`;
+    document.getElementById("progressFill").style.width = `${pct}%`;
+
+    const letters = [...new Set(COMMANDS.map((c) => c.letter))].sort();
+    const moduleGrid = document.getElementById("moduleGrid");
+    moduleGrid.innerHTML = letters
+      .map((l) => {
+        const group = COMMANDS.filter((c) => c.letter === l);
+        const groupDone = group.filter((c) => state.completed.includes(c.name.toLowerCase())).length;
+        return `<div class="module-card">
+          <strong>Module ${l}</strong>
+          <span>${groupDone} / ${group.length} commands</span>
+        </div>`;
+      })
+      .join("");
+  }
+
+  // Randomized Anti-Cheat Exam
+  const examStartCard = document.getElementById("examStartCard");
+  const examActiveCard = document.getElementById("examActiveCard");
+  const examResultCard = document.getElementById("examResultCard");
+
+  let examQuestions = [];
+  let examAnswers = [];
+  let currentQ = 0;
+  let examActive = false;
+  let warnings = 0;
+  let timerId = null;
+  let secondsLeft = 600;
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function buildQuestionBank() {
+    const valid = COMMANDS.filter((c) => c.description && c.description.length > 12);
+    const picked = shuffle(valid).slice(0, 15);
+    return picked.map((cmd) => {
+      const distractors = shuffle(valid.filter((x) => x.name !== cmd.name))
+        .slice(0, 3)
+        .map((x) => x.name);
+      const options = shuffle([cmd.name, ...distractors]);
+      return {
+        prompt: `Which Termux command is used for: "${cmd.description}"?`,
+        options,
+        answer: cmd.name,
+      };
+    });
+  }
+
+  function renderQuestion() {
+    const q = examQuestions[currentQ];
+    document.getElementById("examQuestionCounter").textContent = `Question ${currentQ + 1} / ${examQuestions.length}`;
+    document.getElementById("examQuestionText").textContent = q.prompt;
+    const optsEl = document.getElementById("examOptions");
+    optsEl.innerHTML = q.options
+      .map(
+        (opt) => `<button class="exam-opt ${examAnswers[currentQ] === opt ? "selected" : ""}" data-opt="${opt}">${opt}</button>`
+      )
+      .join("");
+
+    document.getElementById("prevQuestionBtn").disabled = currentQ === 0;
+    const isLast = currentQ === examQuestions.length - 1;
+    document.getElementById("nextQuestionBtn").classList.toggle("hidden", isLast);
+    document.getElementById("submitExamBtn").classList.toggle("hidden", !isLast);
+  }
+
+  document.getElementById("examOptions")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".exam-opt");
+    if (!btn) return;
+    examAnswers[currentQ] = btn.dataset.opt;
+    renderQuestion();
+  });
+
+  document.getElementById("prevQuestionBtn")?.addEventListener("click", () => {
+    if (currentQ > 0) {
+      currentQ--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById("nextQuestionBtn")?.addEventListener("click", () => {
+    if (currentQ < examQuestions.length - 1) {
+      currentQ++;
+      renderQuestion();
+    }
+  });
+
+  function getGrade(pct) {
+    if (pct >= 90) return "A+";
+    if (pct >= 80) return "A";
+    if (pct >= 65) return "B";
+    if (pct >= 50) return "C";
+    if (pct >= 33) return "D";
+    return "Fail";
+  }
+
+  function finishExam(reason = "") {
+    if (!examActive) return;
+    examActive = false;
+    clearInterval(timerId);
+
+    let correct = 0;
+    examQuestions.forEach((q, i) => {
+      if (examAnswers[i] === q.answer) correct++;
+    });
+
+    const pct = Math.round((correct / examQuestions.length) * 100);
+    const grade = getGrade(pct);
+    const passed = pct >= 33;
+
+    examActiveCard.classList.add("hidden");
+    examResultCard.classList.remove("hidden");
+
+    document.getElementById("resultTitle").textContent = reason ? `Exam Submitted (${reason})` : "Exam Result";
+    document.getElementById("resultScore").textContent = `${pct}%`;
+    document.getElementById("resultGrade").textContent = grade;
+    document.getElementById("resultStatus").textContent = passed ? "PASSED" : "FAILED";
+
+    const certWrap = document.getElementById("certificatePreviewWrap");
+    if (passed) {
+      const userName = state.user?.name || "Termux Learner";
+      const issueDate = new Date().toISOString().slice(0, 10);
+      const certId = `TRMX-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+      const payload = btoa(
+        unescape(encodeURIComponent(JSON.stringify({ id: certId, name: userName, score: pct, grade, date: issueDate, issuer: "trmxvibs" })))
+      );
+      const verifyUrl = `${location.origin}${location.pathname}?verify=${encodeURIComponent(payload)}`;
+
+      state.lastCert = { id: certId, name: userName, score: pct, grade, date: issueDate, issuer: "trmxvibs", verifyUrl };
+      saveState();
+
+      document.getElementById("certUserName").textContent = userName;
+      document.getElementById("certScoreText").textContent = `${pct}%`;
+      document.getElementById("certGradeText").textContent = grade;
+      document.getElementById("certDate").textContent = issueDate;
+      document.getElementById("certId").textContent = certId;
+      document.getElementById("certVerifyLink").textContent = verifyUrl;
+      certWrap.classList.remove("hidden");
+    } else {
+      certWrap.classList.add("hidden");
+    }
+  }
+
+  document.getElementById("startExamBtn")?.addEventListener("click", () => {
+    if (!state.user) {
+      authModal.classList.remove("hidden");
+      return;
+    }
+    examQuestions = buildQuestionBank();
+    examAnswers = new Array(examQuestions.length).fill(null);
+    currentQ = 0;
+    warnings = 0;
+    secondsLeft = 600;
+    examActive = true;
+
+    document.getElementById("examWarnings").textContent = "Warnings: 0 / 2";
+    examStartCard.classList.add("hidden");
+    examResultCard.classList.add("hidden");
+    examActiveCard.classList.remove("hidden");
+    renderQuestion();
+
+    timerId = setInterval(() => {
+      secondsLeft--;
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      document.getElementById("examTimer").textContent = `${m}:${s}`;
+      if (secondsLeft <= 0) finishExam("Time Up");
+    }, 1000);
+  });
+
+  document.getElementById("submitExamBtn")?.addEventListener("click", () => finishExam());
+  document.getElementById("retakeExamBtn")?.addEventListener("click", () => {
+    examResultCard.classList.add("hidden");
+    examStartCard.classList.remove("hidden");
+  });
+
+  // Anti-cheat listeners
+  document.addEventListener("visibilitychange", () => {
+    if (examActive && document.hidden) {
+      warnings++;
+      document.getElementById("examWarnings").textContent = `Warnings: ${warnings} / 2`;
+      if (warnings >= 2) finishExam("Tab Switch Limit Exceeded");
+    }
+  });
+
+  document.addEventListener("contextmenu", (e) => {
+    if (examActive) e.preventDefault();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!examActive) return;
+    if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) || (e.ctrlKey && ["U", "C", "V"].includes(e.key.toUpperCase()))) {
+      e.preventDefault();
+    }
+  });
+
+  document.getElementById("copyVerifyLinkBtn")?.addEventListener("click", () => {
+    if (state.lastCert?.verifyUrl) {
+      navigator.clipboard?.writeText(state.lastCert.verifyUrl);
+      alert("Verification link copied!");
+    }
+  });
+
+  document.getElementById("printCertBtn")?.addEventListener("click", () => window.print());
+
+  // Certificate Verification
+  function verifyToken(input) {
+    const out = document.getElementById("verifyResult");
+    try {
+      let token = input.trim();
+      if (token.includes("?verify=")) {
+        token = new URL(token).searchParams.get("verify") || "";
+      }
+      const data = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(token)))));
+      out.innerHTML = `<div class="certificate-box">
+        <div class="cert-border">
+          <p class="cert-kicker">VERIFIED CERTIFICATE ✓</p>
+          <h2 class="cert-user">${data.name}</h2>
+          <p class="cert-desc">Passed Termux Commands Exam with <strong>${data.score}%</strong> (Grade <strong>${data.grade}</strong>)</p>
+          <div class="cert-meta">
+            <div><span>Issued By</span><strong>${data.issuer}</strong></div>
+            <div><span>Issue Date</span><strong>${data.date}</strong></div>
+            <div><span>Certificate ID</span><strong>${data.id}</strong></div>
+          </div>
+        </div>
+      </div>`;
+    } catch {
+      out.innerHTML = `<p class="term-line err">Invalid or corrupted verification link/code.</p>`;
+    }
+  }
+
+  document.getElementById("verifyBtn")?.addEventListener("click", () => {
+    verifyToken(document.getElementById("verifyInput").value);
+  });
+
+  const urlVerify = new URLSearchParams(location.search).get("verify");
+  if (urlVerify) {
+    switchView("verifyView");
+    document.getElementById("verifyInput").value = urlVerify;
+    verifyToken(urlVerify);
+  }
+
+  updateAuthUI();
+})();

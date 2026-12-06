@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Termux Commands — A–Z Reference &amp; Live Terminal</title>
-  <meta name="description" content="Interactive Termux A-Z command reference with a live browser-based Termux terminal simulator." />
+  <title>Termux Commands — A–Z Reference, Live Terminal &amp; Certification</title>
+  <meta name="description" content="Interactive Termux A-Z command reference, live browser terminal, course progress tracker, anti-cheat exam, and verifiable certificate." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -16,19 +16,28 @@
       <span class="brand-badge">$_</span>
       <div>
         <h1>Termux Commands</h1>
-        <p class="subtitle">A–Z Reference &amp; Live Terminal Simulator</p>
+        <p class="subtitle">A–Z Reference, Live Terminal &amp; Certification</p>
       </div>
     </div>
+
+    <nav class="nav-tabs" aria-label="Main Navigation">
+      <button class="nav-tab active" data-view="explorerView">Terminal &amp; Commands</button>
+      <button class="nav-tab" data-view="courseView">Course Progress</button>
+      <button class="nav-tab" data-view="examView">Final Exam</button>
+      <button class="nav-tab" data-view="verifyView">Verify Cert</button>
+    </nav>
+
     <div class="topbar-actions">
       <span class="stat-pill" id="commandCount">153 Commands</span>
+      <button class="auth-btn" id="openAuthBtn">Sign In</button>
       <a class="gh-link" href="https://github.com/trmxvibs/termux-commands" target="_blank" rel="noopener">
-        GitHub Repo ↗
+        GitHub ↗
       </a>
     </div>
   </header>
 
-  <main class="workspace">
-    <!-- Left: Command Explorer -->
+  <!-- VIEW 1: Explorer & Live Terminal -->
+  <main class="workspace view-section active" id="explorerView">
     <section class="explorer-panel" aria-label="Command Explorer">
       <div class="controls">
         <div class="search-box">
@@ -48,7 +57,6 @@
       <div class="commands-grid" id="commandsGrid"></div>
     </section>
 
-    <!-- Right: Live Termux Terminal -->
     <section class="terminal-panel" aria-label="Live Termux Terminal">
       <div class="terminal-header">
         <div class="terminal-dots">
@@ -88,7 +96,6 @@
         </div>
       </div>
 
-      <!-- Termux-style Extra Keys Bar -->
       <div class="extra-keys">
         <button class="ek-btn" data-key="TAB">TAB</button>
         <button class="ek-btn" data-key="UP">↑</button>
@@ -99,6 +106,129 @@
       </div>
     </section>
   </main>
+
+  <!-- VIEW 2: Course Progress -->
+  <section class="page-section view-section" id="courseView">
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h2>Termux Mastery Course Progress</h2>
+          <p class="muted-text">Run commands in the terminal or mark them as learned to track your progress.</p>
+        </div>
+        <button class="btn-run" id="goToExamBtn">Take Final Exam →</button>
+      </div>
+
+      <div class="progress-summary">
+        <div class="progress-stats">
+          <span id="progressText">0 / 153 Commands Completed (0%)</span>
+          <span id="remainingText" class="muted-text">153 remaining</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="module-grid" id="moduleGrid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: Anti-Cheat Randomized Exam -->
+  <section class="page-section view-section" id="examView">
+    <div class="section-card" id="examStartCard">
+      <h2>Termux Certification Exam</h2>
+      <p class="muted-text">Test your Termux &amp; Linux CLI knowledge. Every attempt generates a fresh, non-repeating set of questions.</p>
+      <ul class="exam-rules">
+        <li><strong>Questions:</strong> 15 randomized questions (never repeated in the same attempt)</li>
+        <li><strong>Passing Marks:</strong> 33% (Grades: A+ ≥ 90%, A ≥ 80%, B ≥ 65%, C ≥ 50%, D ≥ 33%)</li>
+        <li><strong>Time Limit:</strong> 10 minutes</li>
+        <li><strong>Anti-Cheat Active:</strong> Tab switching, copy/paste, right-click, and DevTools shortcuts are monitored. 2 tab switches will auto-submit your exam.</li>
+      </ul>
+      <div class="exam-start-actions">
+        <button class="btn-run" id="startExamBtn">Start Exam Now</button>
+      </div>
+    </div>
+
+    <div class="section-card hidden" id="examActiveCard">
+      <div class="exam-topbar">
+        <span class="stat-pill" id="examQuestionCounter">Question 1 / 15</span>
+        <span class="stat-pill warn" id="examWarnings">Warnings: 0 / 2</span>
+        <span class="stat-pill" id="examTimer">10:00</span>
+      </div>
+      <div class="exam-question-box">
+        <h3 id="examQuestionText">Question text</h3>
+        <div class="exam-options" id="examOptions"></div>
+      </div>
+      <div class="exam-nav">
+        <button class="btn-copy" id="prevQuestionBtn">← Previous</button>
+        <button class="btn-run" id="nextQuestionBtn">Next →</button>
+        <button class="btn-run hidden" id="submitExamBtn">Submit Exam</button>
+      </div>
+    </div>
+
+    <div class="section-card hidden" id="examResultCard">
+      <h2 id="resultTitle">Exam Result</h2>
+      <div class="result-grid">
+        <div class="result-stat"><span>Score</span><strong id="resultScore">0%</strong></div>
+        <div class="result-stat"><span>Grade</span><strong id="resultGrade">-</strong></div>
+        <div class="result-stat"><span>Status</span><strong id="resultStatus">-</strong></div>
+      </div>
+      <div id="certificatePreviewWrap" class="hidden">
+        <div class="certificate-box" id="certificateBox">
+          <div class="cert-border">
+            <p class="cert-kicker">CERTIFICATE OF COMPLETION</p>
+            <h3 class="cert-title">Termux &amp; Linux CLI Mastery</h3>
+            <p class="cert-sub">This certifies that</p>
+            <h2 class="cert-user" id="certUserName">Student Name</h2>
+            <p class="cert-desc">has successfully passed the Termux Commands Certification Exam with <strong id="certScoreText">0%</strong> (Grade <strong id="certGradeText">A</strong>).</p>
+            <div class="cert-meta">
+              <div><span>Issued By</span><strong id="certIssuer">trmxvibs</strong></div>
+              <div><span>Issue Date</span><strong id="certDate">2026-12-06</strong></div>
+              <div><span>Certificate ID</span><strong id="certId">TRMX-0000</strong></div>
+            </div>
+            <p class="cert-verify-url">Verify at: <span id="certVerifyLink"></span></p>
+          </div>
+        </div>
+        <div class="cert-actions">
+          <button class="btn-run" id="copyVerifyLinkBtn">Copy Verification Link</button>
+          <button class="btn-copy" id="printCertBtn">Print / Save PDF</button>
+        </div>
+      </div>
+      <button class="btn-copy" id="retakeExamBtn" style="margin-top: 1rem;">Retake Exam</button>
+    </div>
+  </section>
+
+  <!-- VIEW 4: Verify Certificate -->
+  <section class="page-section view-section" id="verifyView">
+    <div class="section-card">
+      <h2>Verify a Certificate</h2>
+      <p class="muted-text">Paste a Certificate Verification Link or Certificate Code to verify its authenticity.</p>
+      <div class="verify-input-row">
+        <input type="text" id="verifyInput" placeholder="Paste verification link or code..." />
+        <button class="btn-run" id="verifyBtn">Verify</button>
+      </div>
+      <div id="verifyResult" class="verify-result"></div>
+    </div>
+  </section>
+
+  <!-- Auth Modal (Google / GitHub / Local Profile) -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Sign In to Save Progress</h3>
+        <button class="tool-btn" id="closeAuthBtn">✕</button>
+      </div>
+      <p class="muted-text">Sign in with Google, GitHub, or enter your name to track your course progress and generate your certificate.</p>
+      <div class="auth-providers">
+        <button class="provider-btn google" data-provider="Google">Continue with Google</button>
+        <button class="provider-btn github" data-provider="GitHub">Continue with GitHub</button>
+      </div>
+      <div class="auth-divider"><span>or use your name</span></div>
+      <div class="auth-name-row">
+        <input type="text" id="authNameInput" placeholder="Enter your full name for certificate..." />
+        <button class="btn-run" id="authSaveBtn">Continue</button>
+      </div>
+    </div>
+  </div>
 
   <script src="assets/commands-data.js"></script>
   <script src="assets/app.js"></script>
